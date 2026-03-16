@@ -135,6 +135,60 @@ DEMO_EVENTS = [
     "Astrophysics of black holes and Hawking radiation",
 ]
 
+# Drifted dataset: illustrates "AI agents forget, fixate, and drift"
+# Starts broad → drifts toward ML → fixates on optimization
+DEMO_DRIFTED_EVENTS = [
+    # The agent started broad…
+    "Introduction to computational biology and protein structure prediction",
+    "Climate modeling using differential equations and numerical simulation",
+    "Quantum computing algorithms for molecular simulation",
+    # …then drifted toward ML…
+    "Neural network architectures for scientific computing applications",
+    "Deep learning approaches to solving partial differential equations",
+    "Transfer learning from large pretrained models to domain tasks",
+    "Attention mechanisms in transformer architectures explained",
+    # …and fixated on optimisation (10 near-identical topics)
+    "Gradient descent optimization for neural networks",
+    "Stochastic gradient descent variants Adam RMSProp and AdaGrad",
+    "Learning rate scheduling cosine annealing and warm restarts",
+    "Batch normalization and its effect on training stability",
+    "Weight initialization strategies Xavier and Kaiming methods",
+    "Dropout regularization and preventing overfitting in deep networks",
+    "L1 and L2 regularization techniques for model generalization",
+    "Backpropagation through computational graphs and automatic differentiation",
+    "Hyperparameter tuning with Bayesian optimization and grid search",
+    "Loss function design cross entropy focal loss and contrastive learning",
+    "Gradient clipping and exploding gradient prevention techniques",
+    "Mixed precision training with float16 and bfloat16 for efficiency",
+    "Early stopping and validation loss monitoring during training",
+]
+
+
+@app.post("/api/demo/reset")
+async def demo_reset():
+    """Clear all nodes and reset atlas state for a fresh start."""
+    pipeline = get_pipeline()
+    pipeline.trajectory_tracker.reset()
+    existing = await pipeline.vector_store.get_all()
+    for node in existing:
+        await pipeline.vector_store.delete(node.id)
+    # Reset atlas engine internal state
+    atlas = pipeline.atlas
+    atlas._initialized = False
+    atlas._landmark_embeddings = None
+    atlas._landmark_positions = None
+    atlas._pca = None
+    atlas._kmeans = None
+    atlas._cluster_kmeans = None
+    atlas._buffer.clear()
+    if hasattr(atlas, "_pca_raw_mean"):
+        del atlas._pca_raw_mean
+    if hasattr(atlas, "_pca_raw_half_range"):
+        del atlas._pca_raw_half_range
+    snapshot = await pipeline.get_snapshot()
+    await hub.broadcast_atlas_snapshot(snapshot)
+    return {"status": "reset", "deleted": len(existing)}
+
 
 @app.post("/api/demo/seed")
 async def demo_seed():
@@ -181,6 +235,42 @@ async def demo_seed():
             await hub.broadcast_atlas_snapshot(snapshot)
 
     return {"status": "seeded", "count": len(results)}
+
+
+@app.post("/api/demo/seed-drifted")
+async def demo_seed_drifted():
+    """Inject the drifted dataset that shows fixation/drift/forgetting."""
+    # Always reset first so the atlas rebuilds from scratch
+    await demo_reset()
+
+    pipeline = get_pipeline()
+    embed_svc = get_embedding_service()
+    embeddings = await embed_svc.embed_texts(DEMO_DRIFTED_EVENTS)
+    results = []
+    for text, emb in zip(DEMO_DRIFTED_EVENTS, embeddings):
+        node = await pipeline.ingest(
+            embedding=emb,
+            modality="text",
+            label=text[:80],
+            source="demo-drifted",
+            metadata={"demo": True, "drifted": True},
+        )
+        results.append(node.id)
+
+    if not pipeline.atlas.initialized:
+        all_nodes = await pipeline.vector_store.get_all()
+        embs = [n.embedding for n in all_nodes if n.embedding]
+        if len(embs) >= 4:
+            pipeline.atlas.initialize_from_embeddings(embs)
+            for n in all_nodes:
+                if n.embedding:
+                    n.position_3d = pipeline.atlas.project(n.embedding)
+                    n.cluster_id = pipeline.atlas.assign_cluster(n.embedding)
+            await pipeline.vector_store.upsert_batch(all_nodes)
+            snapshot = await pipeline.get_snapshot()
+            await hub.broadcast_atlas_snapshot(snapshot)
+
+    return {"status": "seeded-drifted", "count": len(results)}
 
 
 # ── Helpers ──────────────────────────────────────────────────────

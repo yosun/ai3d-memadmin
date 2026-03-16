@@ -30,10 +30,18 @@ gcloud builds submit \
   .
 
 # Voice (Live API) needs a Google AI Studio API key — separate from Vertex AI.
-# Set GOOGLE_API_KEY in your environment before running this script.
+# Auto-source .env if GOOGLE_API_KEY isn't already in the environment.
+if [[ -z "${GOOGLE_API_KEY:-}" && -f "${PROJECT_ROOT}/.env" ]]; then
+  echo "→ Sourcing .env for GOOGLE_API_KEY…"
+  set -a
+  source "${PROJECT_ROOT}/.env"
+  set +a
+fi
 API_KEY_ENV=""
 if [[ -n "${GOOGLE_API_KEY:-}" ]]; then
   API_KEY_ENV=",GOOGLE_API_KEY=${GOOGLE_API_KEY}"
+else
+  echo "⚠ WARNING: GOOGLE_API_KEY not set — voice will not work!"
 fi
 
 echo "→ Deploying to Cloud Run…"

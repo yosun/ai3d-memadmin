@@ -37,9 +37,11 @@
 
 ### Application State
 - [ ] Open deployed URL — verify green "Connected" dot in StatusHUD
-- [ ] Atlas is **empty** (fresh Cloud Run revision or reset)
+- [ ] Click **"⚠ Drifted"** — verify 20 drifted nodes load (tight single cluster)
 - [ ] Pre-test voice: click mic → say "hello" → hear Atlas respond → click mic to stop
-- [ ] Pre-test demo load: click "Load Demo" → verify 25 nodes appear → click "Reset Demo"
+- [ ] Pre-test **"▶ Demo"** — verify 25 diverse nodes replace the drifted set
+- [ ] Pre-test **"↻ Reset"** — verify atlas clears to empty
+- [ ] Click **"⚠ Drifted"** one last time to stage the opening shot
 - [ ] Timeline scrubber at 100% (rightmost position)
 - [ ] Agent Chat panel collapsed (just the "Agent" button visible)
 
@@ -52,28 +54,26 @@
 
 ## ACT 1 — THE PROBLEM NOBODY SEES (0:00 – 0:20)
 
-### Opening + Load (0:00 – 0:12)
+### The Broken Atlas (0:00 – 0:10)
 
-*Dark atlas on screen — empty, ambient glow, fog. Click **"Load Demo"** in
-the StatusHUD as you start speaking. 25 diverse memories begin injecting
-while you narrate over the visual.*
+*Drifted atlas pre-loaded on screen — 20 nodes collapsed into a single
+tight cluster. The visual is unmistakable: this agent is stuck.*
 
 > "Welcome to AI3D memAdmin — LIVE Edition.
-> Inspect, diagnose, and directly edit an AI agent's semantic memory —
-> in real time, with your voice.
->
-> AI agents forget. They fixate. They drift.
-> And there's been no tool to *see* it happening — until now."
+> What you're looking at is an AI agent's memory —
+> 20 memories, and they've collapsed into *one cluster*.
+> This agent forgot everything except ML optimization.
+> It fixated. It drifted. And until now — nobody could see it."
 
-*25 nodes have materialized. Clusters form. Edges connect.
-Orbit the atlas slowly.*
+### Load Healthy Data (0:10 – 0:20)
 
-### The Atlas (0:12 – 0:20)
+*Click **"▶ Demo"** — 25 diverse memories replace the drifted set.
+Clusters bloom across 3D space. The contrast is instant.*
 
-> "Every sphere is a memory. Position *is* meaning.
-> These clusters are emergent — 3,072-dimensional embeddings
-> projected into 3D. Science here. Music there. Food over there.
-> 25 nodes, all interactive."
+> "Now — 25 diverse memories. Science, music, philosophy, cooking.
+> Position *is* meaning — every sphere placed by 3,072-dimensional
+> embeddings projected into 3D. Clusters are emergent.
+> This is what healthy agent memory looks like."
 
 ---
 
