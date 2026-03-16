@@ -10,6 +10,8 @@ import { EventInput } from './components/EventInput';
 import { AgentChat } from './components/AgentChat';
 import { TimelineScrubber } from './components/TimelineScrubber';
 import { MathTutorial } from './components/MathTutorial';
+import { VoiceMic } from './components/VoiceMic';
+import { SubtitleBar } from './components/SubtitleBar';
 import { connectWebSocket, disconnectWebSocket } from './streaming/ws';
 
 export function App() {
@@ -29,7 +31,9 @@ export function App() {
       <TrajectoryHUD />
       <TimelineScrubber />
       <EventInput />
+      <VoiceMic />
       <AgentChat />
+      <SubtitleBar />
       <MathTutorial />
     </div>
   );

@@ -2,7 +2,7 @@
  * Semantic node rendered as a sphere (or image card) in 3D space.
  * Color-coded by cluster, always-visible labels, interaction on click.
  * Image nodes: sphere is invisible collider; thumbnail IS the node visual.
- * Selected nodes get a bold pulsing ring + glow.
+ * Selected nodes get celestial ring bands + crisp edge wireframe.
  */
 import { useRef, useState, useMemo, useEffect } from 'react';
 import { ThreeEvent, useFrame } from '@react-three/fiber';
@@ -36,8 +36,9 @@ function getNodeColor(node: MemoryNode): string {
 }
 
 /** Strip [user]/[agent] prefix from labels for cleaner display */
-function displayLabel(label: string): string {
-  return label.replace(/^\[(user|agent)\]\s*/i, '').slice(0, 40);
+function displayLabel(label: string, maxChars = 28): string {
+  const clean = label.replace(/^\[(user|agent)\]\s*/i, '');
+  return clean.length > maxChars ? clean.slice(0, maxChars - 1) + '…' : clean;
 }
 
 interface Props {
@@ -140,6 +141,27 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
   const radius = isLandmark ? 0.012 : 0.02;
   const label = displayLabel(node.label);
 
+  // Shared sphere geometry for wireframe edges
+  const sphereGeo = useMemo(
+    () => new THREE.SphereGeometry(radius, 32, 32),
+    [radius],
+  );
+  // EdgesGeometry for crisp face wireframe
+  const edgesGeo = useMemo(
+    () => new THREE.EdgesGeometry(sphereGeo, 15),
+    [sphereGeo],
+  );
+  useEffect(() => {
+    return () => { edgesGeo.dispose(); };
+  }, [edgesGeo]);
+
+  // Brighter variant of cluster color for selection highlight
+  const brightColor = useMemo(() => {
+    const c = new THREE.Color(color);
+    c.offsetHSL(0, 0.15, 0.25);
+    return '#' + c.getHexString();
+  }, [color]);
+
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     onSelect(node.id);
@@ -155,44 +177,70 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
       onPointerOver={() => { setHovered(true); document.body.style.cursor = 'pointer'; }}
       onPointerOut={() => { setHovered(false); document.body.style.cursor = 'default'; }}
     >
-      {/* Selection ring — scales to image card for image nodes */}
-      {selected && (
-        <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
-          <ringGeometry args={
-            hasThumb
-              ? [Math.max(thumbW, thumbH) * 2, Math.max(thumbW, thumbH) * 2.4, 48]
-              : [radius * 2.8, radius * 3.5, 48]
-          } />
-          <meshStandardMaterial
-            color="#ffffff"
-            emissive="#ffffff"
-            emissiveIntensity={1.5}
-            transparent
-            opacity={0.85 * timelineOpacity}
-            roughness={0.2}
-            metalness={0.3}
-            side={THREE.DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      )}
-
-      {/* Outer glow sphere — only for non-image nodes */}
+      {/* ── Celestial ring system (selected non-image nodes) ── */}
       {selected && !hasThumb && (
-        <mesh scale={2.5}>
-          <sphereGeometry args={[radius, 24, 24]} />
-          <meshStandardMaterial
-            color={color}
-            emissive={color}
-            emissiveIntensity={1.2}
-            transparent
-            opacity={0.12 * timelineOpacity}
-            roughness={0.5}
-            metalness={0.0}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
+        <>
+          {/* Primary orbital ring — tilted like Saturn */}
+          <mesh ref={ringRef} rotation={[Math.PI * 0.4, 0.2, 0.1]}>
+            <torusGeometry args={[radius * 3.2, 0.0015, 8, 64]} />
+            <meshStandardMaterial
+              color={brightColor}
+              emissive={color}
+              emissiveIntensity={2.5}
+              transparent
+              opacity={0.9 * timelineOpacity}
+              roughness={0.1}
+              metalness={0.4}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+          {/* Secondary ring — opposite tilt, thinner */}
+          <mesh rotation={[Math.PI * 0.55, -0.3, 0.5]}>
+            <torusGeometry args={[radius * 3.8, 0.001, 8, 64]} />
+            <meshStandardMaterial
+              color={brightColor}
+              emissive={color}
+              emissiveIntensity={2.0}
+              transparent
+              opacity={0.6 * timelineOpacity}
+              roughness={0.1}
+              metalness={0.3}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+          {/* Tertiary ring — equatorial, faint */}
+          <mesh rotation={[Math.PI * 0.48, 0.6, -0.15]}>
+            <torusGeometry args={[radius * 4.3, 0.0008, 8, 48]} />
+            <meshStandardMaterial
+              color="#ffffff"
+              emissive={color}
+              emissiveIntensity={1.5}
+              transparent
+              opacity={0.35 * timelineOpacity}
+              roughness={0.2}
+              metalness={0.2}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+          {/* Inner glow halo */}
+          <mesh scale={2.2}>
+            <sphereGeometry args={[radius, 16, 16]} />
+            <meshStandardMaterial
+              color={color}
+              emissive={color}
+              emissiveIntensity={1.5}
+              transparent
+              opacity={0.08 * timelineOpacity}
+              roughness={0.5}
+              metalness={0.0}
+              depthWrite={false}
+              side={THREE.BackSide}
+            />
+          </mesh>
+        </>
       )}
 
       {/* Sphere: visible for non-image nodes, invisible collider for image nodes */}
@@ -202,40 +250,53 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
       >
         <sphereGeometry args={[hasThumb ? Math.max(thumbW, thumbH) * 1.5 : radius, 32, 32]} />
         <meshPhysicalMaterial
-          color={selected ? '#ffffff' : color}
-          emissive={selected ? '#ffffff' : color}
-          emissiveIntensity={selected ? 2.0 : hovered ? 0.8 : 0.3}
+          color={selected ? brightColor : color}
+          emissive={selected ? brightColor : color}
+          emissiveIntensity={selected ? 1.5 : hovered ? 0.8 : 0.3}
           transparent={timelineOpacity < 0.99}
           opacity={hasThumb ? 0 : timelineOpacity}
           roughness={0.05}
-          metalness={0.05}
+          metalness={selected ? 0.25 : 0.1}
           clearcoat={1.0}
           clearcoatRoughness={0.05}
-          transmission={0.3}
-          thickness={0.4}
-          ior={1.5}
-          envMapIntensity={1.5}
+          envMapIntensity={selected ? 2.0 : 1.5}
           side={THREE.FrontSide}
           depthWrite={!hasThumb}
           visible={!hasThumb}
         />
       </mesh>
 
+      {/* Crisp wireframe edge overlay */}
+      {!hasThumb && (
+        <lineSegments
+          geometry={edgesGeo}
+          scale={hasThumb ? 1 : scale}
+        >
+          <lineBasicMaterial
+            color={selected ? brightColor : color}
+            transparent
+            opacity={(selected ? 0.7 : hovered ? 0.35 : 0.12) * timelineOpacity}
+            depthWrite={false}
+          />
+        </lineSegments>
+      )}
+
       {/* Always-visible label (billboarded to face camera) */}
       {label && !isLandmark && (
         <Billboard follow lockX={false} lockY={false} lockZ={false}>
           <Text
             position={[0, (hasThumb ? thumbH * 1.5 : radius * 2.5) + 0.01, 0]}
-            fontSize={selected ? 0.026 : hovered ? 0.022 : 0.015}
+            fontSize={selected ? 0.024 : hovered ? 0.019 : 0.014}
             color={selected ? '#ffffff' : hovered ? '#ffffff' : color}
             anchorX="center"
             anchorY="bottom"
-            maxWidth={0.4}
+            maxWidth={selected ? 0.65 : hovered ? 0.5 : 0.4}
             outlineWidth={selected ? 0.002 : 0.001}
             outlineColor={selected ? color : '#000000'}
             fillOpacity={timelineOpacity}
             strokeOpacity={timelineOpacity}
             fontWeight={selected ? 700 : 400}
+            whiteSpace="nowrap"
           >
             {label}
           </Text>
@@ -257,16 +318,36 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
               side={THREE.DoubleSide}
             />
           </mesh>
-          {/* Subtle colored border around image when selected */}
+          {/* Glowing colored border around image when selected */}
           {selected && (
-            <mesh position={[0, 0, -0.001]}>
-              <planeGeometry args={[thumbW * 3 + 0.008, thumbH * 3 + 0.008]} />
-              <meshBasicMaterial
-                color={color}
-                transparent
-                opacity={0.8 * timelineOpacity}
-              />
-            </mesh>
+            <>
+              <mesh position={[0, 0, -0.001]} scale={imgScale * animatedScaleRef.current}>
+                <planeGeometry args={[thumbW * 3 + 0.008, thumbH * 3 + 0.008]} />
+                <meshStandardMaterial
+                  color={brightColor}
+                  emissive={color}
+                  emissiveIntensity={1.5}
+                  transparent
+                  opacity={0.85 * timelineOpacity}
+                  depthWrite={false}
+                />
+              </mesh>
+              {/* Celestial ring for selected images */}
+              <mesh ref={ringRef} rotation={[0.3, 0.1, 0.05]}>
+                <torusGeometry args={[Math.max(thumbW, thumbH) * 2.5, 0.0015, 8, 64]} />
+                <meshStandardMaterial
+                  color={brightColor}
+                  emissive={color}
+                  emissiveIntensity={2.0}
+                  transparent
+                  opacity={0.7 * timelineOpacity}
+                  roughness={0.1}
+                  metalness={0.3}
+                  side={THREE.DoubleSide}
+                  depthWrite={false}
+                />
+              </mesh>
+            </>
           )}
         </Billboard>
       )}
@@ -279,43 +360,62 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
         </mesh>
       )}
 
-      {/* Annotation indicator — amber diamond above the node */}
+      {/* Annotation badge — hexagonal gem above the node */}
       {node.annotations && node.annotations.length > 0 && (
         <group position={[0, (hasThumb ? thumbH * 2 + 0.02 : radius * 3.5), 0]}>
-          {/* Outer glow ring */}
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[0.008, 0.014, 6]} />
+          {/* Soft glow halo */}
+          <mesh>
+            <sphereGeometry args={[0.016, 16, 16]} />
             <meshStandardMaterial
               color="#ffab00"
               emissive="#ffab00"
-              emissiveIntensity={2.0}
+              emissiveIntensity={1.5}
               transparent
-              opacity={0.5 * timelineOpacity}
-              side={2}
+              opacity={0.12 * timelineOpacity}
               depthWrite={false}
+              side={THREE.BackSide}
             />
           </mesh>
-          {/* Central diamond */}
-          <mesh rotation={[0, 0, Math.PI / 4]}>
-            <octahedronGeometry args={[0.008, 0]} />
-            <meshStandardMaterial
+          {/* Hexagonal prism gem */}
+          <mesh rotation={[Math.PI / 2, 0, Math.PI / 6]}>
+            <cylinderGeometry args={[0.006, 0.006, 0.003, 6]} />
+            <meshPhysicalMaterial
               color="#ffab00"
               emissive="#ffab00"
-              emissiveIntensity={1.8}
+              emissiveIntensity={1.2}
+              metalness={0.6}
+              roughness={0.15}
+              clearcoat={1.0}
+              clearcoatRoughness={0.05}
               transparent
               opacity={0.95 * timelineOpacity}
             />
           </mesh>
-          {/* Annotation count label */}
+          {/* Hex outline ring */}
+          <mesh rotation={[Math.PI / 2, 0, Math.PI / 6]}>
+            <torusGeometry args={[0.008, 0.0006, 4, 6]} />
+            <meshStandardMaterial
+              color="#ffe082"
+              emissive="#ffab00"
+              emissiveIntensity={2.5}
+              transparent
+              opacity={0.7 * timelineOpacity}
+              depthWrite={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+          {/* Count label */}
           <Billboard follow lockX={false} lockY={false} lockZ={false}>
             <Text
-              position={[0.018, 0, 0]}
-              fontSize={0.012}
-              color="#ffab00"
-              anchorX="left"
+              position={[0, 0, 0]}
+              fontSize={0.006}
+              color="#ffffff"
+              anchorX="center"
               anchorY="middle"
               fillOpacity={timelineOpacity}
               fontWeight={700}
+              outlineWidth={0.0005}
+              outlineColor="#ffab00"
             >
               {node.annotations.length}
             </Text>

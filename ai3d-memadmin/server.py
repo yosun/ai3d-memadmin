@@ -348,6 +348,8 @@ async def edit_node(edit: NodeEdit):
 @app.get("/api/nodes/search")
 async def search_nodes(query: str, top_k: int = 20):
     """Search semantic memory and return results with similarity scores."""
+    if not query or not query.strip():
+        return {"results": []}
     import numpy as np
 
     embed_svc = get_embedding_service()
@@ -393,6 +395,41 @@ async def get_stats():
         "ws_clients": hub.client_count,
         "trajectory_segments": len(pipeline.trajectory_tracker.segments),
     }
+
+
+# ── Voice (Live API) ─────────────────────────────────────────────
+
+
+@app.post("/api/voice/token")
+async def voice_token():
+    """Create an ephemeral token for client-direct Gemini Live API connection."""
+    from google import genai as _genai
+    from fastapi.responses import JSONResponse
+
+    api_key = settings.google_api_key or os.environ.get("GOOGLE_API_KEY", "")
+    if not api_key:
+        return JSONResponse(
+            status_code=500,
+            content={"error": "GOOGLE_API_KEY not configured — required for voice"},
+        )
+
+    try:
+        # Force Google AI Studio (NOT Vertex AI) — ephemeral tokens only work with AI Studio
+        client = _genai.Client(
+            api_key=api_key,
+            vertexai=False,
+            http_options={"api_version": "v1alpha"},
+        )
+        token = await client.aio.auth_tokens.create(
+            config={"uses": 1},
+        )
+        return {"token": token.name}
+    except Exception as e:
+        logger.error(f"Failed to create ephemeral token: {e}")
+        return JSONResponse(
+            status_code=500,
+            content={"error": f"Failed to create voice token: {str(e)}"},
+        )
 
 
 # ── ADK Agent Chat ──────────────────────────────────────────────

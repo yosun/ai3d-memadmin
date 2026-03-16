@@ -129,5 +129,12 @@ function handleMessage(msg: { type: string; payload?: unknown }): void {
     }
     case 'heartbeat':
       break;
+    case 'trajectory_alert': {
+      const alert = msg.payload as { message: string };
+      if (alert?.message) {
+        store.setPendingVoiceAlert(alert.message);
+      }
+      break;
+    }
   }
 }

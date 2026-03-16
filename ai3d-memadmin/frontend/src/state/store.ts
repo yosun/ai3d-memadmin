@@ -36,6 +36,8 @@ export interface SimilarityEdge {
   similarity: number;
 }
 
+export type VoiceState = 'idle' | 'connecting' | 'listening' | 'speaking' | 'error';
+
 interface AtlasState {
   nodes: Map<string, MemoryNode>;
   landmarks: MemoryNode[];
@@ -54,6 +56,12 @@ interface AtlasState {
 
   // Camera focus
   focusVersion: number;     // incremented to trigger camera focus animation
+
+  // Voice
+  voiceState: VoiceState;
+  pendingVoiceAlert: string | null;
+  inputTranscript: string;
+  outputTranscript: string;
 
   // Timeline
   timelineCursor: number;   // 0–1 normalized position
@@ -77,6 +85,10 @@ interface AtlasState {
   setTimelineCursor: (t: number) => void;
   setTimelinePlaying: (playing: boolean) => void;
   setTimelineSpeed: (speed: number) => void;
+  setVoiceState: (state: VoiceState) => void;
+  setPendingVoiceAlert: (alert: string | null) => void;
+  setInputTranscript: (text: string) => void;
+  setOutputTranscript: (text: string) => void;
 }
 
 export const useAtlasStore = create<AtlasState>((set, get) => ({
@@ -89,6 +101,10 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   selectedNodeId: null,
   focusVersion: 0,
   connected: false,
+  voiceState: 'idle',
+  pendingVoiceAlert: null,
+  inputTranscript: '',
+  outputTranscript: '',
   timelineCursor: 1,
   timelinePlaying: false,
   timelineSpeed: 1,
@@ -182,4 +198,9 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       return { nodes: next };
     });
   },
+
+  setVoiceState: (voiceState) => set({ voiceState }),
+  setPendingVoiceAlert: (pendingVoiceAlert) => set({ pendingVoiceAlert }),
+  setInputTranscript: (inputTranscript) => set({ inputTranscript }),
+  setOutputTranscript: (outputTranscript) => set({ outputTranscript }),
 }));

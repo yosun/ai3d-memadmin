@@ -121,6 +121,20 @@ class SemanticPipeline:
 
         if completed_segment:
             await hub.broadcast_trajectory_update(completed_segment.model_dump())
+            # Alert frontend about trajectory pattern change for voice narration
+            active = self.trajectory_tracker.get_active_segment()
+            await hub.broadcast({
+                "type": "trajectory_alert",
+                "payload": {
+                    "old_pattern": completed_segment.pattern,
+                    "new_pattern": active.pattern,
+                    "drift": completed_segment.drift_magnitude,
+                    "message": (
+                        f"Trajectory pattern shifted from {completed_segment.pattern} "
+                        f"to {active.pattern} with drift {completed_segment.drift_magnitude:.3f}"
+                    ),
+                },
+            })
 
         # Always broadcast the active trajectory so the HUD updates live
         active = self.trajectory_tracker.get_active_segment()

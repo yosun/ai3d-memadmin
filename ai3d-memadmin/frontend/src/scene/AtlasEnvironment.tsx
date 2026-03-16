@@ -3,7 +3,7 @@
  */
 import { useMemo, useEffect, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
-import { Stars, Text } from '@react-three/drei';
+import { Environment, Stars, Text } from '@react-three/drei';
 import * as THREE from 'three';
 
 const AXIS_LENGTH = 1.8;
@@ -70,6 +70,9 @@ export function AtlasEnvironment() {
 
   return (
     <>
+      {/* Environment map — provides actual reflections for PBR clearcoat/metalness */}
+      <Environment preset="studio" background={false} />
+
       {/* --- Apple Vision Pro-style light rig --- */}
       {/* Key light — bright neutral-warm from upper-right */}
       <directionalLight
