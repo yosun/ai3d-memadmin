@@ -281,7 +281,7 @@ export function AtlasScene() {
       gl={{
         antialias: true,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.8,
+        toneMappingExposure: 1.4,
       }}
       dpr={[1, 2]}
       onPointerMissed={(e) => {

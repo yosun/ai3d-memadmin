@@ -70,16 +70,14 @@ export function ClusterHulls({ nodes }: Props) {
     <group>
       {hulls.map((h) => (
         <mesh key={h.key} geometry={h.geometry}>
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             color={h.color}
             emissive={h.color}
-            emissiveIntensity={0.15}
+            emissiveIntensity={0.1}
             transparent
-            opacity={0.12}
-            roughness={0.1}
+            opacity={0.1}
+            roughness={0.6}
             metalness={0.0}
-            clearcoat={0.5}
-            clearcoatRoughness={0.2}
             side={THREE.DoubleSide}
             depthWrite={false}
           />

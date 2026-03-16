@@ -70,14 +70,14 @@ export function AtlasEnvironment() {
 
   return (
     <>
-      {/* Environment map — provides actual reflections for PBR clearcoat/metalness */}
-      <Environment preset="studio" background={false} />
+      {/* Environment map — diffuse city HDRI for soft, even PBR reflections */}
+      <Environment preset="city" background={false} environmentIntensity={0.4} />
 
       {/* --- Apple Vision Pro-style light rig --- */}
-      {/* Key light — bright neutral-warm from upper-right */}
+      {/* Key light — warm from upper-right, moderate intensity */}
       <directionalLight
         position={[4, 6, 3]}
-        intensity={1.8}
+        intensity={1.0}
         color="#fff5ee"
         castShadow={false}
       />
@@ -95,8 +95,8 @@ export function AtlasEnvironment() {
         distance={16}
         decay={2}
       />
-      {/* Strong ambient fill — glass needs light from all angles */}
-      <ambientLight intensity={0.5} color="#b0c4de" />
+      {/* Ambient fill — soft, avoids dark cavities */}
+      <ambientLight intensity={0.35} color="#b0c4de" />
       {/* Hemisphere — brighter sky contribution */}
       <hemisphereLight
         args={['#3a5a8a', '#1a1a2a', 0.5]}

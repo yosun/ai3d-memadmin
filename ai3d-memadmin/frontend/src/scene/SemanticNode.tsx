@@ -186,7 +186,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color={brightColor}
               emissive={color}
-              emissiveIntensity={2.5}
+              emissiveIntensity={1.2}
               transparent
               opacity={0.9 * timelineOpacity}
               roughness={0.1}
@@ -201,7 +201,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color={brightColor}
               emissive={color}
-              emissiveIntensity={2.0}
+              emissiveIntensity={0.8}
               transparent
               opacity={0.6 * timelineOpacity}
               roughness={0.1}
@@ -216,7 +216,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color="#ffffff"
               emissive={color}
-              emissiveIntensity={1.5}
+              emissiveIntensity={0.6}
               transparent
               opacity={0.35 * timelineOpacity}
               roughness={0.2}
@@ -231,9 +231,9 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color={color}
               emissive={color}
-              emissiveIntensity={1.5}
+              emissiveIntensity={0.6}
               transparent
-              opacity={0.08 * timelineOpacity}
+              opacity={0.06 * timelineOpacity}
               roughness={0.5}
               metalness={0.0}
               depthWrite={false}
@@ -252,14 +252,14 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
         <meshPhysicalMaterial
           color={selected ? brightColor : color}
           emissive={selected ? brightColor : color}
-          emissiveIntensity={selected ? 1.5 : hovered ? 0.8 : 0.3}
+          emissiveIntensity={selected ? 0.6 : hovered ? 0.4 : 0.2}
           transparent={timelineOpacity < 0.99}
           opacity={hasThumb ? 0 : timelineOpacity}
-          roughness={0.05}
-          metalness={selected ? 0.25 : 0.1}
-          clearcoat={1.0}
-          clearcoatRoughness={0.05}
-          envMapIntensity={selected ? 2.0 : 1.5}
+          roughness={selected ? 0.15 : 0.2}
+          metalness={selected ? 0.15 : 0.05}
+          clearcoat={0.6}
+          clearcoatRoughness={0.15}
+          envMapIntensity={selected ? 1.0 : 0.6}
           side={THREE.FrontSide}
           depthWrite={!hasThumb}
           visible={!hasThumb}
@@ -326,7 +326,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
                 <meshStandardMaterial
                   color={brightColor}
                   emissive={color}
-                  emissiveIntensity={1.5}
+                  emissiveIntensity={0.6}
                   transparent
                   opacity={0.85 * timelineOpacity}
                   depthWrite={false}
@@ -338,7 +338,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
                 <meshStandardMaterial
                   color={brightColor}
                   emissive={color}
-                  emissiveIntensity={2.0}
+                  emissiveIntensity={0.8}
                   transparent
                   opacity={0.7 * timelineOpacity}
                   roughness={0.1}
@@ -369,7 +369,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color="#ffab00"
               emissive="#ffab00"
-              emissiveIntensity={1.5}
+              emissiveIntensity={0.6}
               transparent
               opacity={0.12 * timelineOpacity}
               depthWrite={false}
@@ -382,7 +382,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshPhysicalMaterial
               color="#ffab00"
               emissive="#ffab00"
-              emissiveIntensity={1.2}
+              emissiveIntensity={0.5}
               metalness={0.6}
               roughness={0.15}
               clearcoat={1.0}
@@ -397,7 +397,7 @@ export function SemanticNode({ node, selected, onSelect, timelineOpacity = 1, ti
             <meshStandardMaterial
               color="#ffe082"
               emissive="#ffab00"
-              emissiveIntensity={2.5}
+              emissiveIntensity={1.0}
               transparent
               opacity={0.7 * timelineOpacity}
               depthWrite={false}

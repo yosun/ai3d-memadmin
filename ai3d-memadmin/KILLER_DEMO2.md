@@ -3,7 +3,7 @@
 ### Gemini Live Agent Challenge — Live Agents Category
 ### Gemini Live API + ADK + Voice-Driven Semantic Memory Administration
 
-> **Format:** 4-minute enterprise keynote with live product demonstration.
+> **Format:** 3-minute live product demonstration with narration.
 > **Audience:** Hackathon judges, enterprise AI leaders, CTO-level technical audience.
 > **Deployment:** Live on Google Cloud Run.
 > **Core thesis:** AI agents fail silently. Their memory degrades, fixates, and drifts — and *nobody can see it happening*. Until now.
@@ -13,11 +13,11 @@
 ## TABLE OF CONTENTS
 
 1. [Pre-Show Technical Checklist](#pre-show-technical-checklist)
-2. [Act 1 — The Problem Nobody Sees (0:00–0:30)](#act-1--the-problem-nobody-sees-000030)
-3. [Act 2 — See the Invisible (0:30–1:15)](#act-2--see-the-invisible-030115)
-4. [Act 3 — Break It, Watch It Break (1:15–2:15)](#act-3--break-it-watch-it-break-115215)
-5. [Act 4 — Voice: The Agent Speaks (2:15–3:15)](#act-4--voice-the-agent-speaks-215315)
-6. [Act 5 — The Complete Loop (3:15–4:00)](#act-5--the-complete-loop-315400)
+2. [Act 1 — The Problem Nobody Sees (0:00–0:20)](#act-1--the-problem-nobody-sees-000020)
+3. [Act 2 — See the Invisible (0:20–0:55)](#act-2--see-the-invisible-020055)
+4. [Act 3 — Break It, Watch It Break (0:55–1:40)](#act-3--break-it-watch-it-break-055140)
+5. [Act 4 — Voice: The Agent Speaks (1:40–2:30)](#act-4--voice-the-agent-speaks-140230)
+6. [Act 5 — The Complete Loop (2:30–3:00)](#act-5--the-complete-loop-230300)
 7. [Architecture Deep Dive](#architecture-deep-dive)
 8. [Feature Matrix](#complete-feature-matrix)
 9. [Technical Proof Points](#technical-proof-points)
@@ -39,7 +39,7 @@
 - [ ] Open deployed URL — verify green "Connected" dot in StatusHUD
 - [ ] Atlas is **empty** (fresh Cloud Run revision or reset)
 - [ ] Pre-test voice: click mic → say "hello" → hear Atlas respond → click mic to stop
-- [ ] Pre-test demo load: click "Load Demo" → verify 14 nodes appear → click "Reset Demo"
+- [ ] Pre-test demo load: click "Load Demo" → verify 25 nodes appear → click "Reset Demo"
 - [ ] Timeline scrubber at 100% (rightmost position)
 - [ ] Agent Chat panel collapsed (just the "Agent" button visible)
 
@@ -50,122 +50,80 @@
 
 ---
 
-## ACT 1 — THE PROBLEM NOBODY SEES (0:00 – 0:30)
+## ACT 1 — THE PROBLEM NOBODY SEES (0:00 – 0:20)
 
-### The Opening Statement (0:00 – 0:10)
+### Opening + Load (0:00 – 0:12)
 
-*Stand. Don't touch the keyboard yet. Dark atlas on screen — empty, ambient glow, subtle grid.*
+*Dark atlas on screen — empty, ambient glow, fog. Click **"Load Demo"** in
+the StatusHUD as you start speaking. 25 diverse memories begin injecting
+while you narrate over the visual.*
 
 > "Welcome to AI3D memAdmin — LIVE Edition.
+> Inspect, diagnose, and directly edit an AI agent's semantic memory —
+> in real time, with your voice.
 >
-> An intuitive 3D space where you can inspect, diagnose, and directly edit
-> an AI agent's semantic memory — in real time, with your voice.
->
-> Every enterprise running AI agents in production has the same invisible problem.
-> Their agents forget. They fixate. They drift into narrow retrieval loops.
-> And nobody knows — because there is no tool to see it happening.
->
-> Today, every AI team diagnoses memory problems the same way:
-> they read logs. Thousands of log lines. Hoping to spot a pattern
-> that is, by definition, *spatial* — in a format that is *linear*.
->
-> That's like diagnosing a brain tumor by reading a patient's diary."
+> AI agents forget. They fixate. They drift.
+> And there's been no tool to *see* it happening — until now."
 
-### Load the Atlas (0:10 – 0:20)
+*25 nodes have materialized. Clusters form. Edges connect.
+Orbit the atlas slowly.*
 
-Click **"Load Demo"** in the StatusHUD. 14 diverse memories inject — sourdough,
-quantum mechanics, jazz, API design, mythology, climate science.
+### The Atlas (0:12 – 0:20)
 
-*Orbit the atlas slowly. Let the audience absorb the visual.*
-
-> "This is memAdmin. Every sphere is a memory — a piece of knowledge an AI agent
-> has learned. Position isn't random. Position *is* meaning. Nearby nodes are
-> semantically similar. The clusters are emergent — not labeled, not tagged,
-> just the raw geometry of 3,072-dimensional embeddings projected into 3D space."
-
-### Point Out the Structure (0:20 – 0:30)
-
-*Orbit to show cluster separation. Point at distinct groupings.*
-
-> "See the structure? Science over here. Music over there. Food in its own
-> region. These clusters formed from the *mathematics of meaning* —
-> cosine similarity, PCA projection, k-means — all happening in real-time,
-> all visible, all interactive.
->
-> The StatusHUD tells you: 14 nodes, connected, atlas initialized.
-> But the real signal is *spatial*."
+> "Every sphere is a memory. Position *is* meaning.
+> These clusters are emergent — 3,072-dimensional embeddings
+> projected into 3D. Science here. Music there. Food over there.
+> 25 nodes, all interactive."
 
 ---
 
-## ACT 2 — SEE THE INVISIBLE (0:30 – 1:15)
+## ACT 2 — SEE THE INVISIBLE (0:20 – 0:55)
 
-### Trajectory as Diagnostic Signal (0:30 – 0:45)
+### Trajectory as Diagnostic Signal (0:20 – 0:30)
 
 Point at the **Trajectory HUD** (bottom center). It reads **EXPLORING** with high drift.
 
-> "This is the trajectory indicator. Right now it says EXPLORING — high drift.
-> That means the agent's attention is moving across diverse knowledge regions.
-> Science, then music, then cooking. Healthy behavior.
->
-> Four pattern classes, computed from a sliding window of the last 5 memory
-> operations: EXPLORING, STABILIZING, REVISITING, MODALITY SHIFT.
-> Each one tells you something different about the agent's cognitive health."
+> "The trajectory indicator — the agent's cognitive vital sign.
+> EXPLORING means broad, healthy retrieval.
+> STABILIZING means it's fixating on one topic.
+> REVISITING means it's looping back.
+> MODALITY SHIFT means it jumped input types.
+> Right now: EXPLORING. Healthy."
 
-### Live Injection (0:45 – 0:55)
+### Live Injection + Search (0:30 – 0:45)
 
 Type into the **Event Input**: `Using transformer attention heads to model protein folding`
 
-*Node materializes. Watch it spring-animate from the previous trajectory point
-to its resting position — between ML and science clusters. Cyan similarity
-edges connect to related nodes. Camera auto-focuses.*
+*Node materializes, spring-animating from the previous trajectory point.
+Similarity edges connect to related nodes.*
 
-> "New memory. Watch where it lands — between machine learning and biochemistry.
-> Because that's what it *means*. The similarity edges connect it to related
-> knowledge. Every connected client sees this at the same time — WebSocket
-> broadcast, sub-100ms latency."
+> "New memory — lands between ML and biochemistry. Position *is* meaning."
 
-### Semantic Search (0:55 – 1:05)
+Toggle to **Search** mode. Type: `music theory`
 
-Toggle the Event Input to **Search** mode. Type: `music theory`
+*Results appear with similarity percentages. Click one — NodeInspector opens.*
 
-*Search results appear as clickable buttons with similarity percentages.
-Click one — camera focuses on the node, NodeInspector opens.*
+> "Semantic search. Click a result — relabel, annotate, pin, hide, or delete.
+> Direct manipulation of the agent's memory."
 
-> "Semantic search against the entire memory space. Results ranked by cosine
-> similarity with the query embedding. Click a result — the inspector opens.
-> You can see the label, position, cluster, annotations — and you can
-> relabel, annotate, pin, hide, or delete. Direct manipulation of the
-> agent's memory, with immediate downstream effects."
+### Annotations (0:45 – 0:55)
 
-### The Inspector and Annotations (1:05 – 1:15)
+In the **Node Inspector**, type: `review: fixation risk` → click **Annotate**.
 
-In the **Node Inspector** (right panel), type an annotation: `verified by operator`
-and click **Annotate**. The annotation appears in the inspector's list.
-
-> "Annotations aren't just labels — they're *queryable metadata with real
-> downstream effects*. The agent can search by annotation, and annotations
-> containing keywords like 'review', 'fixation', or 'deprioritize' cause
-> those nodes to be automatically deprioritized in search results.
-> The agent's behavior changes *immediately* —
-> no retraining, no redeployment, no data pipeline."
+> "Annotations are queryable and *behavioral*. Keywords like 'review' or
+> 'deprioritize' automatically suppress those nodes in future search results.
+> The agent's retrieval changes *immediately* — no retraining."
 
 ---
 
-## ACT 3 — BREAK IT, WATCH IT BREAK (1:15 – 2:15)
+## ACT 3 — BREAK IT, WATCH IT BREAK (0:55 – 1:40)
 
-### The Setup (1:15 – 1:25)
+### Induce Fixation (0:55 – 1:15)
 
-> "In production, the most common failure mode is **topic fixation** — the agent
-> starts retrieving the same narrow context over and over. Users complain:
-> it sounds repetitive, misses context, gives the same answer to different
-> questions. You open the logs. Thousands of entries. Nothing obvious.
->
-> Now watch what it looks like when you can *see* it happen."
+> "Most dangerous production failure: **topic fixation**.
+> In logs, it looks normal. Watch what it looks like *spatially*."
 
-### Induce Fixation (1:25 – 1:50)
-
-Switch Event Input back to **Inject** mode. Rapidly inject 5 ML-focused memories,
-pausing 1–2 seconds between each:
+Switch Event Input to **Inject** mode. Rapidly inject 5 ML-focused memories:
 
 1. `Gradient descent optimization for neural networks`
 2. `Learning rate scheduling and warm-up strategies`
@@ -173,178 +131,118 @@ pausing 1–2 seconds between each:
 4. `Backpropagation through computational graphs`
 5. `Dropout regularization and overfitting prevention`
 
-*Watch each node materialize in the same tight region. Trajectory path turns green.
-The Trajectory HUD shifts: EXPLORING to STABILIZING. Drift collapses toward zero.
-A pulsing green convergence sphere with rotating torus ring appears, labeled
-"converging" — wrapping the fixation cluster.*
+*Nodes pile into the same tight region. Trajectory HUD: EXPLORING → STABILIZING.
+Convergence sphere appears.*
 
-> "Five memories. Same topic. Watch the trajectory — it just collapsed from
-> EXPLORING to STABILIZING. Drift went from wide-ranging to near zero. And
-> there — the convergence indicator. A pulsing sphere showing *exactly where*
-> the agent is fixating. In 3D space. In real time."
+> "Five memories, same topic. Trajectory collapsed to STABILIZING.
+> The convergence sphere shows *where* the agent is fixating.
+> Three-second diagnosis."
 
-### The Diagnosis (1:50 – 2:00)
+### Ask the Agent (1:15 – 1:30)
 
-> "In a log file, those five entries look *perfectly normal* — five reasonable
-> things about machine learning. But the *spatial pattern* is the signal.
-> The agent's attention has collapsed into a single region of semantic space.
-> It stopped exploring. That's the diagnosis — and it took *three seconds*."
+Expand the **Agent Chat**. Type:
 
-### Ask the Agent (2:00 – 2:15)
+> `Trajectory went STABILIZING. What's happening?`
 
-Click the **Agent** button to expand the chat. Type:
+ADK agent calls `get_trajectory_summary` + `search_memory`, responds with
+**clickable [[node:UUID|label]] citations**:
 
-> `The trajectory just went STABILIZING. What's happening and what should I do?`
-
-The ADK agent calls `get_trajectory_summary`, sees stabilizing + low drift,
-then calls `search_memory` to inspect the cluster. It responds conversationally,
-with **clickable citations** linking to specific memory nodes:
-
-> *"The last 5 memories are all within a tight ML/optimization cluster — positions
-> within 0.02 of each other. The agent has stopped accessing broader context.
-> I recommend annotating these nodes as [[node:abc123|Gradient descent optimization]]
-> with 'review: fixation' to deprioritize them in search, or injecting a
-> cross-domain memory to rebalance retrieval diversity."*
+> *"Last 5 memories cluster tightly in ML/optimization. Recommend annotating
+> with 'review: fixation' to deprioritize, or injecting cross-domain memory."*
 
 *Click a citation — camera zooms to that node.*
 
-> "The agent just diagnosed itself. It read its own trajectory, searched its own
-> memory space, and prescribed a fix — with *clickable links* to the exact nodes
-> it's talking about. No other tool can do this."
+> "The agent diagnosed itself — read its own trajectory, searched its own
+> memory, prescribed a fix with clickable citations."
+
+### The Punchline (1:30 – 1:40)
+
+> "Self-aware diagnostics. An AI agent that detects its own fixation
+> and tells the operator how to fix it."
 
 ---
 
-## ACT 4 — VOICE: THE AGENT SPEAKS (2:15 – 3:15)
+## ACT 4 — VOICE: THE AGENT SPEAKS (1:40 – 2:30)
 
-### Activate Voice (2:15 – 2:20)
+### Activate Voice (1:40 – 1:45)
 
-Click the **mic button** (bottom-right). It transitions:
-cyan "Voice" → amber "Connecting…" → green "Listening" with pulsing ring animation.
+Click the **mic button** (bottom-right).
+cyan "Voice" → amber "Connecting…" → green "Listening".
 
-> "Now: Live API voice. The agent doesn't just respond in text — it *speaks*."
+> "Gemini Live API. The agent *speaks*."
 
-### Voice-Driven Search (2:20 – 2:35)
+### Voice-Driven Search (1:45 – 1:55)
 
 **Say aloud:** *"Search for anything about music"*
 
-Atlas calls `search_memory`. The **SubtitleBar** appears at the bottom of the screen
-showing live transcription — "You: Search for anything about music" in cyan,
-then "Atlas: I found 2 nodes…" in purple.
+`search_memory` executes. **SubtitleBar** shows live transcription —
+"You:" in cyan, "Atlas:" in purple.
 
-Atlas responds conversationally via audio:
+> *"I found 2 nodes in the music region: 'Jazz improvisation' and
+> 'Bach fugues and counterpoint'."*
 
-> *"I found 2 nodes in the music region: 'Jazz improvisation and modal harmony'
-> and 'Bach fugues and counterpoint'. They're clustered together in the
-> upper-right quadrant, well separated from the science and technology nodes."*
+> "Voice search, live transcription, both directions."
 
-> "Voice search across semantic memory. Results described *spatially*, not just
-> listed. And live transcription — every word, both directions, rendered as
-> subtitles in real-time. No typing. No dashboard. Just speak."
+### Voice-Driven Fix (1:55 – 2:10)
 
-### Voice-Driven Fix (2:35 – 2:50)
+**Say aloud:** *"Ingest a new memory: Comparing Renaissance painting with modern generative art"*
 
-**Say aloud:** *"Ingest a new memory: Comparing Renaissance painting techniques with modern generative art"*
+`ingest_text` executes. Node materializes far from ML cluster.
+Trajectory: **EXPLORING**. Convergence sphere disappears.
 
-Atlas calls `ingest_text`. Node materializes far from the ML cluster.
-The Trajectory HUD shifts to **EXPLORING**. Drift jumps back up.
+> "One cross-domain memory by voice. Fixation broken.
+> Trajectory recovers to EXPLORING."
 
-> "One cross-domain memory, injected by voice, and the trajectory flips back
-> to EXPLORING. The fixation is broken. Watch the convergence sphere disappear.
-> Diagnosed, fixed, confirmed — by speaking to the atlas."
+### Proactive Alert (2:10 – 2:25)
 
-### Proactive Alert (2:50 – 3:05)
+`trajectory_alert` fires via WebSocket.
+**Voice speaks automatically — unprompted:**
 
-> "But here's what makes this different from any voice assistant you've seen."
+> *"Alert — trajectory shifted back to exploring.
+> The cross-domain memory broke the fixation."*
 
-When the trajectory shifts, the backend sends a `trajectory_alert` through
-the WebSocket. **The voice assistant speaks automatically — without being asked:**
+> "Nobody asked it to speak. The agent *proactively* narrated the shift.
+> A monitoring system with a voice."
 
-> *"Alert — the trajectory has shifted back to exploring. Drift is recovering.
-> The cross-domain memory about Renaissance art broke the fixation pattern.
-> The agent looks healthy again."*
+### Voice Summary (2:25 – 2:30)
 
-*Subtitles scroll the narration in real time.*
+**Say aloud:** *"Quick atlas health check"*
 
-> "The voice assistant *proactively* detected the trajectory shift and narrated
-> what happened — without being asked. That's not a chatbot. That's a
-> **monitoring system that talks back**."
-
-### Voice System Summary (3:05 – 3:15)
-
-**Say aloud:** *"Give me a summary of the atlas right now"*
-
-Atlas calls `get_atlas_stats` and `get_trajectory_summary`:
-
-> *"The atlas has 20 nodes across 5 clusters. Trajectory is exploring with
-> increasing drift. The ML cluster shows 5 tightly grouped nodes that were
-> previously causing fixation, but the latest cross-domain injection restored
-> healthy exploration. All systems nominal."*
-
-> "Full system health check — by voice, in 5 seconds."
+> "Full system health — by voice, five seconds."
 
 ---
 
-## ACT 5 — THE COMPLETE LOOP (3:15 – 4:00)
+## ACT 5 — THE COMPLETE LOOP (2:30 – 3:00)
 
-### Timeline Replay (3:15 – 3:30)
+### Timeline Replay (2:30 – 2:45)
 
-Click mic to stop voice. Grab the **timeline scrubber**. Drag all the way left —
+Click mic to stop voice. Grab the **timeline scrubber**. Drag left —
 atlas empties. Slowly drag right.
 
-*The timeline uses event-time — each memory gets equal spacing.
-Nodes appear one by one. Similarity edges form. Clusters build.
-Trajectory paths draw themselves. Watch the fixation form in slow motion —
-five dots piling into one corner, convergence sphere appearing — then the
-cross-domain injection restoring exploration.*
+*Nodes appear one by one. Fixation forms in slow-motion. Fix lands.*
 
-Tick marks on the scrubber show each node. Visible count updates: "5/20", "10/20", "15/20"…
+> "Timeline replay. Watch the fixation form. Watch the fix land.
+> The incident report writes itself."
 
-> "Rewind and replay. Event-time — not wall-clock. Every memory gets equal weight.
-> Watch the fixation form, step by step. Watch the fix land. This is the
-> incident report, *writing itself*. No log grep. No timestamp correlation.
-> Just press play."
+### The Close (2:45 – 3:00)
 
-### The Math Easter Egg (3:30 – 3:40)
+*Open the **Math Tutorial** panel briefly — KaTeX notation visible. Close it.
+Orbit the atlas.*
 
-Open the **Math Tutorial** panel.
-
-> "For the researchers — every algorithm is documented with full LaTeX notation.
-> Embeddings, cosine similarity, PCA projection, k-means clustering, trajectory
-> detection. Nothing is a black box."
-
-Toggle **Researcher Mode**. The live statistics panel appears:
-
-> "Researcher Mode: embedding dimensions, pairwise distances, similarity
-> distributions, cluster breakdowns, trajectory step magnitudes, modality
-> counts — all updating in real time. The output of every algorithm, visible."
-
-### The Close (3:40 – 4:00)
-
-*Close the math panel. Orbit the atlas slowly. Let the visual speak.*
-
-> "Let me name what you just saw — because no other tool does any of it:
+> "Every algorithm documented in LaTeX. Nothing is a black box.
 >
-> **DETECT** — Trajectory shifts from exploring to stabilizing.
-> Realtime pattern detection, not log grep.
+> **Detect** — trajectory pattern shifts in real time.
+> **Diagnose** — the agent reads its own memory graph.
+> **Fix** — annotate, inject, rebalance — no retraining.
+> **Verify** — trajectory recovers.
+> **Replay** — timeline reconstructs any incident.
+> **Narrate** — the voice monitors and speaks, unprompted.
 >
-> **DIAGNOSE** — The agent reads its own trajectory, searches its own memory,
-> and tells you what's wrong — in text *and* voice.
->
-> **FIX** — Operator annotates nodes to deprioritize them in search,
-> hides duplicates, or injects cross-domain balance — no retraining,
-> no redeployment.
->
-> **VERIFY** — One injection confirms the fix. Trajectory returns to exploring.
->
-> **AUDIT** — Timeline replay reconstructs any incident, step by step.
->
-> **NARRATE** — The Live API voice assistant monitors, alerts, and explains —
-> without being asked."
+> This is the admin panel for AI memory.
+> It sees what logs can't. It speaks what dashboards won't.
+> And the agent inside it diagnoses itself."
 
-*Pause. Final orbit.*
-
-> "Every AI system in production needs an admin panel for its memory.
-> This is the only one that exists. And this one *talks back*."
+*Final orbit. Let the atlas speak for itself.*
 
 ---
 
@@ -498,7 +396,7 @@ Project new embedding:
 | Node Click | Click any sphere | Select → inspector opens, camera auto-focuses |
 | Node Hover | Mouse hover | Node scales 1.3x, cursor → pointer |
 | Relabel | NodeInspector text input + "Relabel" | Change memory label, broadcast to all clients |
-| Annotate | NodeInspector text input + "Annotate" | Add queryable annotation with amber badge |
+| Annotate | NodeInspector text input + "Annotate" | Add queryable annotation (inspector panel) |
 | Pin/Unpin | NodeInspector toggle button | Lock node position / release |
 | Hide | NodeInspector button | Remove from view (still in vector store) |
 | Delete | NodeInspector red button | Hard remove |
@@ -675,15 +573,16 @@ Every enterprise deploying AI agents faces these challenges:
 - Orbit the atlas while waiting — geometry persists client-side
 
 ### If Demo Data Looks Wrong
-- Click "Reset Demo" in StatusHUD → reseeds 14 diverse memories
+- Click "Reset Demo" in StatusHUD → reseeds 25 diverse memories
 - Timeline cursor at 100% → all nodes visible
 
 ### If Trajectory Doesn't Shift
 - Need minimum 5 points in trajectory window for pattern classification
 - Inject 5+ topic-similar memories rapidly (1–2s spacing)
-- The 14 seed memories are diverse — they establish EXPLORING baseline
+- The 25 seed memories are diverse — they establish EXPLORING baseline
 
 ### Key Numbers to Know
+
 - Embedding model: Gemini Embedding 2 (768D default, up to 3072D)
 - Projection: 3072D → 3D via landmark PCA
 - Trajectory window: 5 points
@@ -692,3 +591,20 @@ Every enterprise deploying AI agents faces these challenges:
 - ADK agent tools: 7 (search, trajectory, stats, edit, ingest text/image, annotation search)
 - Voice tools: 5 (excludes ingest_image and search_by_annotation)
 - Cloud Run config: 1Gi RAM, 2 CPU, 1–5 instances, session affinity
+
+### Opening Seed Dataset (25 Memories)
+
+The **Load Demo** button injects these 25 memories via `/api/demo/seed`.
+They are engineered to form **6–8 visible clusters** for maximum visual impact.
+
+| Cluster        | Seed Memories                                                              |
+|----------------|---------------------------------------------------------------------------|
+| **Science/Physics** | Quantum mechanics double-slit · Astrophysics black holes · Climate change · CRISPR gene editing |
+| **ML/CS**      | Deep learning transformers vs CNNs · Kubernetes deployment · REST API patterns · Haskell functional programming · Cryptography Caesar to RSA |
+| **History/Philosophy** | Roman Empire Caesar · Greek mythology · Existentialism Sartre · Stoic philosophy Aurelius |
+| **Music**      | Jazz improvisation · Bach baroque counterpoint · Acoustic guitar folk      |
+| **Food/Craft** | Sourdough bread · Thai green curry · Fermentation kimchi · Leather craft · Japanese woodworking |
+| **Visual Arts** | Monet water lilies · Renaissance golden ratio · Street photography        |
+| **Garden/Nature** | Backyard garden tomatoes & herbs                                          |
+
+**Why these 25:** Broad enough to start EXPLORING (high drift). Enough per-cluster density to form clear visible groupings with similarity edges. The cross-cluster diversity makes fixation (Act 3) visually dramatic — 5 ML memories piling into one corner while the rest of the atlas stays spread out.
