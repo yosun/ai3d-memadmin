@@ -84,6 +84,11 @@ let scriptProcessor: ScriptProcessorNode | null = null;
 let playbackQueue: Float32Array[] = [];
 let isPlaying = false;
 
+// Accumulate transcription fragments so the subtitle shows full phrases, not just the latest word.
+let inputAccum = '';
+let outputAccum = '';
+const MAX_TRANSCRIPT_LEN = 200; // keep last N chars for subtitle display
+
 /**
  * Execute a tool call against the backend REST API.
  */
@@ -209,10 +214,27 @@ function handleServerMessage(msg: LiveServerMessage) {
   const sc = msg.serverContent;
   if (sc) {
     if (sc.inputTranscription?.text) {
-      store.setInputTranscript(sc.inputTranscription.text);
+      // New user speech — clear model accumulator
+      if (outputAccum) { outputAccum = ''; store.setOutputTranscript(''); }
+      inputAccum += sc.inputTranscription.text;
+      // Trim to last MAX_TRANSCRIPT_LEN chars (on word boundary)
+      if (inputAccum.length > MAX_TRANSCRIPT_LEN) {
+        const trimmed = inputAccum.slice(-MAX_TRANSCRIPT_LEN);
+        const spaceIdx = trimmed.indexOf(' ');
+        inputAccum = spaceIdx > 0 ? '…' + trimmed.slice(spaceIdx) : '…' + trimmed;
+      }
+      store.setInputTranscript(inputAccum);
     }
     if (sc.outputTranscription?.text) {
-      store.setOutputTranscript(sc.outputTranscription.text);
+      // Model speaking — clear user accumulator
+      if (inputAccum) { inputAccum = ''; store.setInputTranscript(''); }
+      outputAccum += sc.outputTranscription.text;
+      if (outputAccum.length > MAX_TRANSCRIPT_LEN) {
+        const trimmed = outputAccum.slice(-MAX_TRANSCRIPT_LEN);
+        const spaceIdx = trimmed.indexOf(' ');
+        outputAccum = spaceIdx > 0 ? '…' + trimmed.slice(spaceIdx) : '…' + trimmed;
+      }
+      store.setOutputTranscript(outputAccum);
     }
     // Handle interruption — clear playback
     if (sc.interrupted) {
@@ -309,6 +331,8 @@ export function stopVoice(): void {
     try { session.sendRealtimeInput({ audioStreamEnd: true }); } catch { /* closing */ }
   }
   cleanup();
+  inputAccum = '';
+  outputAccum = '';
   useAtlasStore.getState().setVoiceState('idle');
   useAtlasStore.getState().setInputTranscript('');
   useAtlasStore.getState().setOutputTranscript('');

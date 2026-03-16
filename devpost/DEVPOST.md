@@ -21,22 +21,24 @@ AI3D memAdmin is a voice-driven 3D administration panel for AI agent semantic me
 - **Diagnose** — An embedded ADK agent reads its own trajectory, searches its own memory graph, and explains what's wrong — with clickable citations that zoom the camera to specific nodes.
 - **Fix** — Annotate, relabel, pin, hide, or delete memories directly. Inject cross-domain memories to rebalance retrieval. No retraining. No redeployment.
 - **Speak** — Gemini Live API enables full voice control. Search by voice, inject memories by voice, receive proactive alerts when trajectory patterns shift — the agent narrates what's happening without being asked.
+- **Compare** — A built-in "drifted" dataset (20 memories showing fixation/drift/forgetting) lets operators instantly see what broken agent memory looks like, then switch to a diverse dataset to see the contrast.
 - **Replay** — Timeline scrubber reconstructs any incident in event-time. Watch a fixation form. Watch the fix land. The incident report writes itself.
 
 **The 3-minute demo loop:**
-1. Load 25 diverse memories → watch clusters form in the atlas
-2. Inject, search, and annotate memories with direct manipulation
-3. Force a fixation (5 ML memories) → trajectory collapses to STABILIZING
-4. Ask the agent what's wrong → it diagnoses itself with clickable citations
-5. Switch to voice → search, fix, and receive proactive alerts by speaking
-6. Rewind the timeline → replay the entire incident
+1. Load drifted dataset (20 fixated memories) → see them collapse into one cluster
+2. Switch to diverse dataset (25 memories) → watch healthy clusters bloom across 3D space
+3. Inject, search, and annotate memories with direct manipulation
+4. Force a fixation (5 ML memories) → trajectory collapses to STABILIZING
+5. Ask the agent what's wrong → it diagnoses itself with clickable citations
+6. Switch to voice → search, fix, and receive proactive alerts by speaking
+7. Rewind the timeline → replay the entire incident
 
 ---
 
 ## How we built it
 
 ### Frontend (React 18 + Three.js + React Three Fiber)
-The 3D atlas renders semantic nodes as spheres positioned by 3,072-dimensional embeddings projected to 3D via Landmark Atlas PCA. Similarity edges (cosine >= 0.70), convex hull clusters, and trajectory paths update in real time via WebSocket. Nine HUD panels layer over the 3D viewport: StatusHUD, NodeInspector, TrajectoryHUD, EventInput, AgentChat, TimelineScrubber, MathTutorial, VoiceMic, and SubtitleBar. State flows through Zustand 5.0.
+The 3D atlas renders semantic nodes as spheres positioned by 768-dimensional embeddings projected to 3D via Landmark Atlas PCA. Similarity edges (cosine >= 0.70), convex hull clusters, and trajectory paths update in real time via WebSocket. Nine HUD panels layer over the 3D viewport: StatusHUD, NodeInspector, TrajectoryHUD, EventInput, AgentChat, TimelineScrubber, MathTutorial, VoiceMic, and SubtitleBar. State flows through Zustand 5.0.
 
 ### Voice Pipeline (Gemini Live API)
 The browser captures microphone audio at 16kHz via ScriptProcessorNode, encodes to PCM Base64, and streams directly to Gemini Live API using ephemeral tokens (no backend relay — sub-second latency). The model responds with audio, tool calls, and transcriptions. Five voice tools (search_memory, get_trajectory_summary, get_atlas_stats, edit_node, ingest_text) give full atlas control by voice. Proactive alerts are delivered via `sendClientContent` — the model speaks about trajectory shifts without being asked.
@@ -67,6 +69,7 @@ Single-command deployment via [`infra/cloudrun/deploy.sh`](https://github.com/YO
 
 ## Accomplishments that we're proud of
 
+- **Drifted vs. healthy comparison** — One click shows what broken agent memory looks like (collapsed cluster), another click shows healthy diversity. The visual contrast is immediate and compelling.
 - **Agent self-diagnosis** — An AI agent that reads its own memory graph, detects its own fixation, and prescribes repairs with clickable citations. This is genuinely novel — no existing tool does this.
 - **3-second fixation detection** — What takes hours to find in log files appears as a convergence sphere in 3 seconds.
 - **Proactive voice monitoring** — The agent narrates trajectory shifts without being asked. It's a monitoring system with a voice.

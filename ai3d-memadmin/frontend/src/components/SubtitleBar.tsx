@@ -53,7 +53,9 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#ddd',
     lineHeight: 1.4,
     overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
+    display: '-webkit-box',
+    WebkitLineClamp: 3,
+    WebkitBoxOrient: 'vertical' as const,
+    wordBreak: 'break-word' as const,
   },
 };

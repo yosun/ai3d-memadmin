@@ -1,4 +1,4 @@
-# What If You Could See an AI Agent Thinking — and Talk to It?
+# What If You Could See an AI Agent's Thinking Memory — and Diagnose or Shape It?
 
 *Building AI3D memAdmin: A Voice-Driven 3D Memory Administration Tool with Gemini Live API, ADK, and Cloud Run*
 
@@ -20,15 +20,19 @@ What if every memory was a sphere in 3D space? What if position *was* meaning? W
 
 That's **AI3D memAdmin**.
 
+We even built a "drifted" dataset — 20 memories that show exactly what a broken agent looks like — so you can see the problem before seeing the solution.
+
 ---
 
 ## What It Does
 
-Open the app and you see a dark 3D space. Click "Load Demo" and 25 memories materialize — Roman history, jazz theory, quantum physics, sourdough baking, cryptography. Each one is a glowing sphere. Nearby spheres are semantically similar. Clusters form naturally: science over here, music over there, food in its own region.
+Open the app and you see a dark 3D space. Click **"⚠ Drifted"** and 20 memories load — nearly all about ML optimization. They collapse into a single tight cluster. This is an agent that fixated, drifted, and forgot everything else. The problem is visible in three seconds.
 
-This is an AI agent's semantic memory, rendered as a living 3D atlas.
+Now click **"▶ Demo"** and 25 diverse memories replace them — Roman history, jazz theory, quantum physics, sourdough baking, cryptography. Each one is a glowing sphere. Nearby spheres are semantically similar. Clusters bloom across 3D space: science over here, music over there, food in its own region.
 
-**Now break it.** Inject five memories about the same narrow topic — machine learning optimization. Watch them pile into a single tight cluster. The trajectory indicator shifts from EXPLORING to STABILIZING. A convergence sphere appears, wrapping the fixation. Three seconds. That's how long it takes to see what would take hours to find in log files.
+This is what *healthy* agent memory looks like. The contrast is instant.
+
+**Now break the healthy atlas.** Inject five memories about the same narrow topic — machine learning optimization. Watch them pile into a single tight cluster. The trajectory indicator shifts from EXPLORING to STABILIZING. A convergence sphere appears, wrapping the fixation. Three seconds. That's how long it takes to see what would take hours to find in log files.
 
 **Now ask the agent what's wrong.** Type into the chat: "Trajectory went STABILIZING. What's happening?" The embedded ADK agent (Gemini 2.5 Flash) reads its own trajectory data, searches its own memory graph, and responds: *"Last 5 memories cluster tightly in ML/optimization. Recommend annotating with 'review: fixation' to deprioritize, or injecting cross-domain memory."* With clickable citations that zoom the camera to the exact nodes it's talking about.
 
@@ -46,7 +50,7 @@ Finally, grab the timeline scrubber. Rewind. Watch the fixation form in slow mot
 
 ### Gemini Embedding 2 — The Foundation
 
-Every memory gets embedded into a 3,072-dimensional vector using Gemini Embedding 2. These embeddings are the foundation of everything — positioning in 3D space, similarity edges, cluster detection, trajectory tracking. The multimodal capability means text, images, and documents all live in the same semantic space.
+Every memory gets embedded into a 768-dimensional vector using Gemini Embedding 2 (the model supports up to 3,072D). These embeddings are the foundation of everything — positioning in 3D space, similarity edges, cluster detection, trajectory tracking. The multimodal capability means text, images, and documents all live in the same semantic space.
 
 ### Gemini Live API — The Voice
 
